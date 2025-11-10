@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>색상 혼합 게임</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-2xl mx-auto bg-gray-800 rounded-2xl shadow-2xl p-6 sm:p-8 space-y-6">
+        
+        <!-- 제목 -->
+        <header class="text-center">
+            <h1 class="text-3xl sm:text-4xl font-bold text-indigo-400">색상 혼합 게임</h1>
+            <p id="mixing-mode-display" class="text-lg text-gray-300 mt-2">🎨 물감 혼합 (감산 방식)</p>
+        </header>
+    <script src="js/main.js"></script>
+                });
+            });
+
+            gameModeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    gameMode = btn.id.split('-')[1];
+                    updateUI();
+                });
+            });
+
+            color1Input.addEventListener('input', (e) => {
+                updateColorDisplay(e.target.value, color2Input.value);
+                if (gameMode === 'test') setupTestMode();
+            });
+
+            color2Input.addEventListener('input', (e) => {
+                updateColorDisplay(color1Input.value, e.target.value);
+                if (gameMode === 'test') setupTestMode();
+            });
+            
+            controlsArea.addEventListener('click', (e) => {
+                if(e.target.id === 'new-quiz-btn') startQuiz();
+                if(e.target.id === 'create-quiz-btn') {
+                    messageBar.textContent = "문제가 생성되었습니다! 친구에게 풀어보라고 하세요.";
+                    correctAnswerHex = getMixedColor(color1Input.value, color2Input.value);
+                    const options = generateQuizOptions(correctAnswerHex);
+                    
+                    let optionsHTML = '<div class="grid grid-cols-5 gap-2 sm:gap-4">';
+                    options.forEach(option => {
+                        optionsHTML += '<div class="option-box w-full aspect-square rounded-lg cursor-pointer border-2 border-gray-600 transition-transform duration-200" style="background-color: ' + option + ';" data-color="' + option + '"></div>';
+                    });
+                    optionsHTML += '</div>';
+                    resultArea.innerHTML = optionsHTML;
+                }
+            });
+
+            resultArea.addEventListener('click', (e) => {
+                if (e.target.classList.contains('option-box')) {
+                    const selectedColor = e.target.dataset.color;
+                    checkAnswer(selectedColor);
+                }
+            });
+
+
+            // --- 초기화 ---
+            updateUI();
+        });
+    </script>
+</body>
+</html>
