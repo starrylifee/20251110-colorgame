@@ -297,13 +297,17 @@
             };
 
             const checkAnswer = (selectedColor) => {
-                resultArea.querySelectorAll('.option-box').forEach(box => {
+                const optionBoxes = resultArea.querySelectorAll('.option-box');
+                let correctIndex = 0;
+                
+                optionBoxes.forEach((box, index) => {
                     box.style.cursor = 'default';
                     box.style.opacity = '0.5';
                     if (box.dataset.color === correctAnswerHex) {
                         box.style.opacity = '1';
                         box.style.border = '4px solid #34D399'; // 정답 녹색 테두리
                         box.style.transform = 'scale(1.1)';
+                        correctIndex = index + 1; // 1부터 시작하는 번호
                     }
                 });
 
@@ -311,7 +315,7 @@
                     messageBar.textContent = "정답입니다! 🎉";
                     messageBar.style.color = '#34D399';
                 } else {
-                    messageBar.textContent = `틀렸습니다. 정답은 오른쪽입니다.`;
+                    messageBar.textContent = `틀렸습니다. 정답은 ${correctIndex}번째입니다.`;
                     messageBar.style.color = '#F87171';
                 }
             };
